@@ -1,0 +1,33 @@
+<nav class="navbar navbar-expand-lg sticky-top pd-nav">
+  <div class="container">
+    <a class="navbar-brand brand-mark" href="{% url 'landing' %}">
+      <span class="brand-orb"></span>
+      POKEDEV
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        {% if user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'developers:dashboard' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'developers:search' %}">Search</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'developers:projects' %}">Projects</a></li>
+          <li class="nav-item"><a class="btn btn-dark btn-sm" href="{% url 'developers:profile_edit' %}"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+          <li class="nav-item">
+            <form action="{% url 'accounts:logout' %}" method="post">
+              {% csrf_token %}
+              <button class="btn btn-ghost btn-sm" type="submit"><i class="fa-solid fa-right-from-bracket"></i></button>
+            </form>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#cards">Cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+          <li class="nav-item"><a class="btn btn-ghost btn-sm" href="{% url 'accounts:login' %}">Log in</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm" href="{% url 'accounts:signup' %}">Start free</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>

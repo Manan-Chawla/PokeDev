@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | PokeDev{% endblock %}
+{% block content %}
+<section class="app-shell">
+  <div class="container">
+    <div class="dashboard-head">
+      <div><p class="eyebrow">Command center</p><h1>{{ profile.display_name }}</h1><p class="muted-copy">@{{ user.username }} · {{ profile.level_title }}</p></div>
+      <a class="btn btn-primary" href="{% url 'developers:profile_edit' %}"><i class="fa-solid fa-wand-magic-sparkles"></i> Upgrade profile</a>
+    </div>
+    <div class="dashboard-grid">
+      <section class="panel stat-panel"><span>Completion</span><strong>{{ profile.completion_percentage }}%</strong><div class="progress"><div style="width: {{ profile.completion_percentage }}%"></div></div></section>
+      <section class="panel stat-panel"><span>Level</span><strong>{{ profile.developer_level }}</strong><p>{{ profile.level_title }}</p></section>
+      <section class="panel stat-panel"><span>GitHub</span><strong>{{ profile.github_stars }}</strong><p>{{ profile.github_followers }} followers · {{ profile.github_repositories }} repos</p></section>
+      <section class="panel card-preview">{% include "partials/developer_card.html" %}</section>
+      <section class="panel level-panel">
+        <div class="panel-head"><h2>Level score</h2><span>1-99</span></div>
+        <div class="level-meter"><div style="width: {{ profile.developer_level }}%"></div></div>
+        {% for item in profile.level_breakdown %}
+          <div class="score-line"><span>{{ item.label }}</span><strong>{{ item.points }}</strong><small>{{ item.help }}</small></div>
+        {% endfor %}
+        <div class="level-guidance">
+          {% for rule in profile.level_guidance %}
+            <p>{{ rule }}</p>
+          {% endfor %}
+        </div>
+      </section>
+      <section class="panel projects-panel">
+        <div class="panel-head"><h2>Projects</h2><a href="{% url 'developers:project_create' %}"><i class="fa-solid fa-plus"></i></a></div>
+        {% for project in projects %}
+          <div class="project-line"><strong>{{ project.title }}</strong><span>{{ project.get_status_display }}</span></div>
+        {% empty %}<p class="muted-copy">Add a project to activate the collection.</p>{% endfor %}
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Skills</h2><a href="{% url 'developers:profile_edit' %}"><i class="fa-solid fa-pen"></i></a></div>
+        <div class="chip-row">{% for skill in profile.skills.all %}<span class="chip">{{ skill.name }}</span>{% empty %}<span class="chip">Add skills</span>{% endfor %}</div>
+      </section>
+      <section class="panel">
+        <h2>Recent activity</h2>
+        {% for activity in activities %}<div class="activity-line"><i class="{{ activity.icon }}"></i><span>{{ activity.message }}</span></div>{% empty %}<div class="activity-line"><i class="fa-solid fa-seedling"></i><span>Your timeline starts here.</span></div>{% endfor %}
+      </section>
+      <section class="panel">
+        <h2>Notifications</h2>
+        {% for note in notifications %}<div class="notice-line">{{ note }}</div>{% endfor %}
+      </section>
+    </div>
+  </div>
+</section>
+{% endblock %}

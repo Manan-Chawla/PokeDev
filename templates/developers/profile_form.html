@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile | PokeDev{% endblock %}
+{% block content %}
+<section class="app-shell">
+  <div class="container narrow">
+    <p class="eyebrow">Profile editor</p><h1 class="display-title">Tune every signal on your card.</h1>
+    <form method="post" enctype="multipart/form-data" class="pd-form grid-form form-card">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <button class="btn btn-primary grid-span" type="submit">Save profile</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

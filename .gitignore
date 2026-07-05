@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Django/runtime
+db.sqlite3
+media/
+staticfiles/
+
+# Environments and secrets
+.env
+.venv/
+venv/
+env/
+
+# Local/user-provided image drops
+static/images/pixel-male.png
+static/images/pixel-female.png
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

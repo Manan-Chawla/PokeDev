@@ -1,0 +1,37 @@
+{% load static %}
+<article class="dev-card tilt-card">
+  <div class="card-shine"></div>
+  <div class="card-topline">
+    <span>LV {{ profile.developer_level }}</span>
+    <span>{{ profile.level_title }}</span>
+  </div>
+  <div class="pixel-avatar-frame {{ profile.avatar_style }}">
+    {% if profile.gender == "female" %}
+      <img src="{% static 'images/pixel-female.svg' %}" alt="Female pixel developer avatar">
+    {% else %}
+      <img src="{% static 'images/pixel-male.svg' %}" alt="Male pixel developer avatar">
+    {% endif %}
+  </div>
+  <h3>{{ profile.display_name }}</h3>
+  <p>@{{ profile.user.username }}</p>
+  <div class="chip-row">
+    {% for skill in profile.skills.all|slice:":4" %}
+      <span class="chip" style="--chip-color: {{ skill.color }}">{{ skill.name }}</span>
+    {% empty %}
+      <span class="chip">Builder</span><span class="chip">Python</span>
+    {% endfor %}
+  </div>
+  <div class="badge-row">
+    {% for badge in profile.badges.all|slice:":3" %}
+      <span title="{{ badge.description }}"><i class="{{ badge.icon }}"></i></span>
+    {% empty %}
+      <span title="Profile ready"><i class="fa-solid fa-star"></i></span>
+    {% endfor %}
+  </div>
+  <div class="card-actions">
+    {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank" rel="noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>{% endif %}
+    {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank" rel="noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>{% endif %}
+    {% if profile.portfolio_url %}<a href="{{ profile.portfolio_url }}" target="_blank" rel="noreferrer" aria-label="Portfolio"><i class="fa-solid fa-globe"></i></a>{% endif %}
+    <a class="quick-view" href="{{ profile.get_absolute_url }}">Quick view</a>
+  </div>
+</article>

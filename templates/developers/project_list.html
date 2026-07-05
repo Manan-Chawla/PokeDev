@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projects | PokeDev{% endblock %}
+{% block content %}
+<section class="app-shell">
+  <div class="container">
+    <div class="dashboard-head"><div><p class="eyebrow">Project collection</p><h1>Your builds</h1></div><a class="btn btn-primary" href="{% url 'developers:project_create' %}"><i class="fa-solid fa-plus"></i> New project</a></div>
+    <div class="project-grid">
+      {% for project in projects %}
+        <article class="project-card">
+          <span>{{ project.get_category_display }} · {{ project.get_status_display }}</span>
+          <h2>{{ project.title }}</h2><p>{{ project.description|truncatewords:24 }}</p>
+          <div class="chip-row"><span class="chip">{{ project.technologies_used }}</span></div>
+          <div class="card-actions"><a href="{% url 'developers:project_update' project.pk %}">Edit</a><a href="{% url 'developers:project_delete' project.pk %}">Delete</a></div>
+        </article>
+      {% empty %}
+        <div class="empty-state"><h2>No project cards yet.</h2><p>Add your strongest project first.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

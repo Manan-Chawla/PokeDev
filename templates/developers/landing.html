@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}PokeDev | Catch Talent{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Catch Talent. Not Just Resumes.</p>
+      <h1>POKEDEV</h1>
+      <p class="hero-lede">A futuristic developer portfolio platform where GitHub work, skills, experience, badges, and proof become one collectible profile card.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="{% url 'accounts:signup' %}">Build my card</a>
+        <a class="btn btn-ghost btn-lg" href="{% url 'accounts:login' %}">Recruiter login</a>
+      </div>
+    </div>
+    <div class="hero-card-stage reveal delay-1">
+      {% if featured_profiles %}
+        {% include "partials/developer_card.html" with profile=featured_profiles.0 %}
+      {% else %}
+        <article class="dev-card tilt-card sample-card">
+          <div class="card-shine"></div><div class="card-topline"><span>LV 42</span><span>AI Engineer</span></div>
+          <div class="pixel-avatar-frame pixel-sun"><img src="{% static 'images/pixel-female.svg' %}" alt="Female pixel developer avatar"></div>
+          <h3>Ada Verma</h3><p>@ada-builds</p>
+          <div class="chip-row"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">AI</span></div>
+          <div class="badge-row"><span><i class="fa-solid fa-brain"></i></span><span><i class="fa-solid fa-cloud"></i></span><span><i class="fa-solid fa-code-branch"></i></span></div>
+          <div class="card-actions"><a><i class="fa-brands fa-github"></i></a><a><i class="fa-brands fa-linkedin"></i></a><a class="quick-view">Quick view</a></div>
+        </article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section-pad">
+  <div class="container">
+    <div class="section-heading reveal"><p class="eyebrow">Unified proof</p><h2>Everything recruiters need, without tab-hopping.</h2></div>
+    <div class="feature-grid">
+      <article class="feature-tile reveal"><i class="fa-brands fa-github"></i><h3>GitHub Projects</h3><p>Show repos, demos, tags, images, and project narratives in one scan-friendly place.</p></article>
+      <article class="feature-tile reveal"><i class="fa-solid fa-id-card-clip"></i><h3>Collectible Profiles</h3><p>Every developer gets a level, pixel avatar, badges, and a premium card identity.</p></article>
+      <article class="feature-tile reveal"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>Talent Search</h3><p>Search by skills, language, company, college, location, level, or username.</p></article>
+      <article class="feature-tile reveal"><i class="fa-solid fa-lock"></i><h3>Protected Workflows</h3><p>Authenticated dashboards, CSRF protection, password validation, and terms gating.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="section-pad soft-band">
+  <div class="container">
+    <div class="section-heading reveal"><p class="eyebrow">How it works</p><h2>From scattered links to one evaluation surface.</h2></div>
+    <div class="steps-row">
+      <div><span>01</span><h3>Create</h3><p>Sign up, accept platform rules, and unlock the dashboard.</p></div>
+      <div><span>02</span><h3>Curate</h3><p>Add skills, projects, GitHub stats, resume, social links, and certifications.</p></div>
+      <div><span>03</span><h3>Share</h3><p>Recruiters view your card, profile timeline, and proof in seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards" class="section-pad">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div><strong>4x</strong><span>faster evaluation</span></div><div><strong>12</strong><span>profile signals</span></div><div><strong>99</strong><span>level ceiling</span></div><div><strong>1</strong><span>shareable identity</span></div>
+    </div>
+    <div class="card-gallery">
+      {% for profile in featured_profiles %}
+        {% include "partials/developer_card.html" %}
+      {% empty %}
+        <div class="screenshot-panel reveal"><h3>Dashboard preview</h3><p>Completion, level, projects, badges, recent activity, GitHub stats, and notifications appear in a polished command center.</p></div>
+        <div class="screenshot-panel reveal"><h3>Recruiter preview</h3><p>Search results become futuristic collectible cards with fast links and quick-view actions.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad soft-band">
+  <div class="container">
+    <div class="testimonial-grid">
+      <blockquote class="reveal">“PokeDev gives me the hiring signal I wish every portfolio had: proof, context, and taste.”<span>Hiring Lead, NovaGrid</span></blockquote>
+      <blockquote class="reveal">“It feels less like filling a form and more like assembling my developer identity.”<span>Full Stack Developer</span></blockquote>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="section-pad">
+  <div class="container narrow">
+    <div class="section-heading reveal"><p class="eyebrow">FAQ</p><h2>Built for serious profiles.</h2></div>
+    <div class="faq-list">
+      <details open><summary>Can recruiters view everything?</summary><p>Authenticated users can search and inspect developer profiles with projects, badges, links, resume, and timeline.</p></details>
+      <details><summary>Can users upload profile photos?</summary><p>No. PokeDev uses pixel characters so the experience stays playful, consistent, and bias-aware.</p></details>
+      <details><summary>Is the admin panel included?</summary><p>Yes. Django admin manages users, profiles, projects, badges, levels, reports-style moderation fields, and content records.</p></details>
+    </div>
+    <div class="cta-panel reveal"><h2>Turn your work into a card recruiters remember.</h2><a class="btn btn-primary btn-lg" href="{% url 'accounts:signup' %}">Create your card</a></div>
+  </div>
+</section>
+{% endblock %}

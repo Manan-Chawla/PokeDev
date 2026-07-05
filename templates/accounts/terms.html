@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Terms | PokeDev{% endblock %}
+{% block content %}
+<section class="section-pad">
+  <div class="container narrow">
+    <p class="eyebrow">Mandatory acceptance</p>
+    <h1 class="display-title">Platform rules that keep profiles useful.</h1>
+    <div class="policy-grid">
+      <article><i class="fa-solid fa-shield-halved"></i><h3>Privacy</h3><p>Your account data is used to power your profile, search, and portfolio workflows.</p></article>
+      <article><i class="fa-solid fa-file-signature"></i><h3>Terms</h3><p>Keep projects truthful, links accurate, and credentials representative of your work.</p></article>
+      <article><i class="fa-solid fa-people-group"></i><h3>Community</h3><p>No impersonation, scraped identities, spam, harassment, or misleading achievements.</p></article>
+    </div>
+    <form method="post" class="terms-box">
+      {% csrf_token %}
+      <label><input type="checkbox" name="accept_terms"> I accept the Privacy Policy, Terms & Conditions, Rules, and Community Guidelines.</label>
+      <button class="btn btn-primary" type="submit">Enter dashboard</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

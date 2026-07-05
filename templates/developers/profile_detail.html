@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ profile.display_name }} | PokeDev{% endblock %}
+{% block content %}
+<section class="profile-hero">
+  <div class="container profile-grid">
+    {% include "partials/developer_card.html" %}
+    <div class="profile-copy">
+      <p class="eyebrow">Developer profile</p>
+      <h1>{{ profile.display_name }}</h1>
+      <p>{{ profile.bio|default:"This developer is curating their story." }}</p>
+      <div class="profile-links">
+        {% if profile.github_url %}<a href="{{ profile.github_url }}" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>{% endif %}
+        {% if profile.linkedin_url %}<a href="{{ profile.linkedin_url }}" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>{% endif %}
+        {% if profile.portfolio_url %}<a href="{{ profile.portfolio_url }}" target="_blank"><i class="fa-solid fa-globe"></i> Portfolio</a>{% endif %}
+        {% if profile.resume %}<a href="{{ profile.resume.url }}" target="_blank"><i class="fa-solid fa-file-arrow-down"></i> Resume</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="section-pad">
+  <div class="container detail-grid">
+    <article class="panel"><h2>About</h2><p>{{ profile.location }} · {{ profile.current_company }} · {{ profile.experience_years }} years</p><p>{{ profile.college }} {{ profile.degree }}</p></article>
+    <article class="panel"><h2>Skills</h2><div class="chip-row">{% for skill in profile.skills.all %}<span class="chip">{{ skill.name }}</span>{% endfor %}</div></article>
+    <article class="panel"><h2>Badges</h2><div class="badge-list">{% for badge in profile.badges.all %}<span><i class="{{ badge.icon }}"></i> {{ badge.name }}</span>{% empty %}<span>Starter badge</span>{% endfor %}</div></article>
+    <article class="panel"><h2>GitHub</h2><p>{{ profile.github_stars }} stars · {{ profile.github_followers }} followers · {{ profile.github_repositories }} repos</p></article>
+    <article class="panel wide-panel"><h2>Projects</h2>{% for project in profile.projects.all %}<div class="project-line"><strong>{{ project.title }}</strong><span>{{ project.technologies_used }}</span></div>{% empty %}<p>No projects published yet.</p>{% endfor %}</article>
+    <article class="panel wide-panel"><h2>Developer timeline</h2><div class="timeline"><span>Profile created</span><span>Skills curated</span><span>Projects published</span><span>Recruiter-ready</span></div></article>
+  </div>
+</section>
+{% endblock %}

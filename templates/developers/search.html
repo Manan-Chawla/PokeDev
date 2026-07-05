@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Search Developers | PokeDev{% endblock %}
+{% block content %}
+<section class="app-shell">
+  <div class="container">
+    <div class="dashboard-head"><div><p class="eyebrow">Talent radar</p><h1>Search developers</h1></div></div>
+    <form class="search-bar" method="get"><i class="fa-solid fa-magnifying-glass"></i><input name="q" value="{{ query }}" placeholder="Name, skill, technology, college, company, location, language, level"><button class="btn btn-dark">Search</button></form>
+    <div class="card-gallery search-results">
+      {% for profile in profiles %}
+        {% include "partials/developer_card.html" %}
+      {% empty %}
+        <div class="empty-state"><h2>No matching cards.</h2><p>Try Python, Django, AI, a city, or a company.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
